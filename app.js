@@ -562,7 +562,7 @@ function viewYard() {
 
   if (ui.cell) {
     const cs = cellStacks(b.name, ui.cell.bay, ui.cell.row);
-    out += '<div class="sec"><span>باي ' + ui.cell.bay + ' · صف ' + ui.cell.row + '</span><span class="tiny">' + cs.length + ' حاوية</span></div>';
+    out += '<div class="sec" id="cellList"><span>باي ' + ui.cell.bay + ' · صف ' + ui.cell.row + '</span><span class="tiny">' + cs.length + ' حاوية</span></div>';
     out += cs.length ? cs.sort((x, y) => Number(x.tier) - Number(y.tier)).map(crow).join("") : emptyBox("المكان ده فاضي", "مفيش حاويات مسجلة في الباي/الصف ده.");
   }
   return out;
@@ -821,7 +821,7 @@ function blockSelect(cur, id, allowNone) {
 }
 
 function posFields(d, prefix, allowNone) {
-  const p = prefix || "";
+  const p = prefix == null ? "f" : prefix;
   return '<div class="f4">' +
     '<div class="field" style="margin:0"><label>باي</label><input id="' + p + 'Bay" type="number" inputmode="numeric" min="1" value="' + (d.bay || "") + '"></div>' +
     '<div class="field" style="margin:0"><label>صف</label><input id="' + p + 'Row" type="number" inputmode="numeric" min="1" value="' + (d.row || "") + '"></div>' +
@@ -1022,7 +1022,7 @@ function openPositionOp(id, kind) {
   else lead = "حدد المكان.";
 
   const html = '<h2>' + esc(meta.label) + ' — ' + esc(c.no) + '</h2><p class="lead">' + lead + '</p>' +
-    '<div class="field"><label>المكان</label>' + posFields(d, "", false) + '<div class="hint" id="posHint"></div></div>' +
+    '<div class="field"><label>المكان</label>' + posFields(d, null, false) + '<div class="hint" id="posHint"></div></div>' +
     '<div class="field"><label>ملاحظة (اختياري)</label><input id="opNote" placeholder="مثال: نزلت من عربية النقل"></div>' +
     '<div class="actions"><button class="btn ghost" data-action="close-sheet">إلغاء</button>' +
     '<button class="btn" data-action="save-pos-op" data-kind="' + kind + '" data-id="' + id + '">تسجيل ' + esc(meta.label) + '</button></div>';
@@ -1331,6 +1331,8 @@ document.addEventListener("click", (e) => {
     if (ui.cell && ui.cell.bay === bay && ui.cell.row === row) ui.cell = null;
     else ui.cell = { bay: bay, row: row };
     render();
+    const lst = document.getElementById("cellList");
+    if (lst && lst.scrollIntoView) setTimeout(() => { try { lst.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) {} }, 60);
     return;
   }
   if (a === "day-prev") { const d = new Date(ui.movesDate); d.setDate(d.getDate() - 1); ui.movesDate = dayKey(d); render(); return; }
