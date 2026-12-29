@@ -1,6 +1,6 @@
 /* ساحة الحاويات — كاش الملفات عشان التطبيق يفتح من غير نت */
-const CACHE = "yard-v1";
-const SHELL = ["./", "index.html", "styles.css?v=1", "app.js?v=1", "manifest.webmanifest", "icon.svg"];
+const CACHE = "yard-v2";
+const SHELL = ["./", "index.html", "styles.css?v=2", "app.js?v=2", "manifest.webmanifest", "icon.svg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

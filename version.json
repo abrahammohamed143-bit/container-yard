@@ -1,6 +1,6 @@
 {
  "version": 1,
- "build": 2,
+ "build": 3,
  "apk": "https://github.com/abrahammohamed143-bit/container-yard/releases/latest/download/container-yard.apk",
  "notes": "بحث عن حاوية برقمها، مكانها في الساحة (بلوك/باي/صف/رصة)، حالتها، وعمليات استلام وتنزيل وتحميل وتسليم وترحيل وإفراج ومعاينة أضرار وجرد، مع سجل حركة لكل يوم."
 }
